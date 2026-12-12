@@ -30,27 +30,9 @@ float fec_decode_bench(unsigned long int _num_iterations,
                        void *            _opts)
 {
 #if !LIBFEC_ENABLED
-    switch (_fs) {
-    case LIQUID_FEC_CONV_V27:
-    case LIQUID_FEC_CONV_V29:
-    case LIQUID_FEC_CONV_V39:
-    case LIQUID_FEC_CONV_V615:
-    case LIQUID_FEC_CONV_V27P23:
-    case LIQUID_FEC_CONV_V27P34:
-    case LIQUID_FEC_CONV_V27P45:
-    case LIQUID_FEC_CONV_V27P56:
-    case LIQUID_FEC_CONV_V27P67:
-    case LIQUID_FEC_CONV_V27P78:
-    case LIQUID_FEC_CONV_V29P23:
-    case LIQUID_FEC_CONV_V29P34:
-    case LIQUID_FEC_CONV_V29P45:
-    case LIQUID_FEC_CONV_V29P56:
-    case LIQUID_FEC_CONV_V29P67:
-    case LIQUID_FEC_CONV_V29P78:
-    case LIQUID_FEC_RS_M8:
-        liquid_log_warn("convolutional, Reed-Solomon codes unavailable (install libfec)");
+    if (_fs == LIQUID_FEC_RS_M8) {
+        liquid_log_warn("Reed-Solomon codes unavailable (install libfec)");
         return -1.0f;
-    default:;
     }
 #endif
     // generate fec object
